@@ -1,0 +1,44 @@
+## OPEN WORLD - The Explorer Edition
+        ## Platforms
+            -Web
+            -Mobile Andriod SDK
+
+Created by
+    AERION FOUNDATION
+
+## Map The World Together
+
+## How it works
+        Think of this has INSTAGRAM,SNAPCHAT MAP and GOOGLE MAPS but the difference is that people build the maps.
+        Purpose of this project is to give people a more up to date map since they do the mapping them selves and places and routes which dont appear on Maps of today shall be available
+        What is rendered on the map in the mobile version is rendered on the web version too
+
+    --Mobile 
+        The user "CREATES AN ACCOUNT" or "LOGIN's IN" using email verification whereby the platform sends a verification code to the entered
+        email the user then creates a username and chooses a profile icon within the platform whereby it shall have 12 user profiles.
+        once the account creation is complete, The user shall be able to take pictures of their surroundings such has land, nature and vegetaion.
+        The pictures taken will feature on a map where by the pictures taken can be made private or public allowing other users in the platform to see what is good in that area.
+        The user shall be able to map areas such as of roads, pathways which can be found on google maps or not. The system should be able to understand the videos taken when mapping 
+        and be able to identify what it is seeing such as identify a stright road through drawing a road in real time. When mapping, the videos in real time shall be rendered into the map using serious computer vision.
+        Once rendered on the map, The another users who follow you shall be notifed that you have mapped out and area. Showing Location mapped and distance moved.
+        On startup the platform should only show a world map showing only Country Boundaries and their names.
+        The more the user maps and takes pictures of an area. they such receive Mapping points whereby their are FIve rankings on how many kilometers a person as mapped.
+
+        Each Users mapping is publicy available but the recording isn't. It like i record something and the recording turns into a playground for someone else.
+        and shall feature mulitple colours. Each user is given a special colour that represents all their content on the platform
+        incuding all their mappings, Picture Boundaries uploaded and against their user name 
+        People can pay for premium to get a special bagde and verify they are a mapper 
+
+        Users can send message requests to people of up to three messages once they message back then the sender can send as many messages to that person.
+
+
+    --Webpage
+        On the webpage the user can sign in to see their mappings on the map. Their profile and chat with fellow mappers.
+
+Themes 
+    -- The map on both the web version and mobile shall feature dark and pink themes in general including icons banners 
+    
+App Icon 
+    -- The App icon we feature the App name "Open World" with a nice impact font 
+        
+        
