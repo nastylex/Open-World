@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "outputDirectory": "web",
+  "buildCommand": "npm run build",
+  "rewrites": [{ "source": "/api", "destination": "/api/index" }]
+}

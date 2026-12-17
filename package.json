@@ -1,0 +1,22 @@
+{
+  "name": "open-world-running",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild map.js --bundle --minify --outfile=web/map.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "nodemailer": "^8.0.1"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "esbuild": "^0.28.0",
+    "pbf": "^5.2.1"
+  }
+}
