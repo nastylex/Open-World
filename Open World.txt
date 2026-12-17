@@ -1,44 +1,70 @@
-## OPEN WORLD - The Explorer Edition
+## OPEN WORLD - Subway Surf's Edition
+
         ## Platforms
-            -Web
+            -Web 
             -Mobile Andriod SDK
 
-Created by
-    AERION FOUNDATION
-
-## Map The World Together
-
-## How it works
-        Think of this has INSTAGRAM,SNAPCHAT MAP and GOOGLE MAPS but the difference is that people build the maps.
-        Purpose of this project is to give people a more up to date map since they do the mapping them selves and places and routes which dont appear on Maps of today shall be available
-        What is rendered on the map in the mobile version is rendered on the web version too
-
-    --Mobile 
-        The user "CREATES AN ACCOUNT" or "LOGIN's IN" using email verification whereby the platform sends a verification code to the entered
-        email the user then creates a username and chooses a profile icon within the platform whereby it shall have 12 user profiles.
-        once the account creation is complete, The user shall be able to take pictures of their surroundings such has land, nature and vegetaion.
-        The pictures taken will feature on a map where by the pictures taken can be made private or public allowing other users in the platform to see what is good in that area.
-        The user shall be able to map areas such as of roads, pathways which can be found on google maps or not. The system should be able to understand the videos taken when mapping 
-        and be able to identify what it is seeing such as identify a stright road through drawing a road in real time. When mapping, the videos in real time shall be rendered into the map using serious computer vision.
-        Once rendered on the map, The another users who follow you shall be notifed that you have mapped out and area. Showing Location mapped and distance moved.
-        On startup the platform should only show a world map showing only Country Boundaries and their names.
-        The more the user maps and takes pictures of an area. they such receive Mapping points whereby their are FIve rankings on how many kilometers a person as mapped.
-
-        Each Users mapping is publicy available but the recording isn't. It like i record something and the recording turns into a playground for someone else.
-        and shall feature mulitple colours. Each user is given a special colour that represents all their content on the platform
-        incuding all their mappings, Picture Boundaries uploaded and against their user name 
-        People can pay for premium to get a special bagde and verify they are a mapper 
-
-        Users can send message requests to people of up to three messages once they message back then the sender can send as many messages to that person.
+--Abilities
+        Users can run in team whereby gym leaders, Homesteads, And residental areas can make a team whereby
+        they can run together whereby the more distance a team moves in terms of Km, Pace and time taken they feature in global rankings
+        that shows a team in uganda, Uk and any location.
+        Team leaders and users can chat with other runners on the platform via username.
+        Team leaders can invite another users to join their team.
+        Teams can have a max of 15 members and a min of 3 members.
+        Each solo runner and team can become a verified runner and team when there pace exceeds 0.39 s/m
+        The more one runs the more streak they get on their public profile
+        The platform should be able to know there users cababilites whereby can give challenges "Today's Challenge" e.g Lets run 5km today
+        The platform has a program called races whereby the platform chooses a distance those users should reach in a given time e.g "Race -- Complete 5km in 1 Hour" when the race starts the system monitors each of the racers total distances and the first person to reach the required distance wins
+        Users can post their runs publicy and it features on the public map under a give colour scheme such as red, blue ,orange etc
+        On the users profiles, there username, total distance moved,pace,time taken are publicy available
+        Users can also run solo whereby there are rankings for both 
 
 
-    --Webpage
-        On the webpage the user can sign in to see their mappings on the map. Their profile and chat with fellow mappers.
+--Web version
+        To view your run history on a map, Distance moved , Pace , time taken and date of each and of all runs
 
-Themes 
-    -- The map on both the web version and mobile shall feature dark and pink themes in general including icons banners 
+--Step Up 
+    Users can download the app and create an account via email. whereby a code is sent to their inbox.
+    the code when correct, the user then creates a username using the same prefix from their mail address and age
+    then user is then opted to selected a profile picture out of the 12 inbuilt ones. 
+    On completion, The user we be welcomed to a map 2d like snapchat, a compass on the top left conner of the screen and a settings gear icon at the top right conner whereby users can set up their preferences in here such has dark theme notification sound
+    and app details such as version number and developer information and this also gives the user ability to adjust their username or age basing on their choices but this only happens twice every year
+    and a banner down below showing 
+                |   map |   My Runs |   START   |   Messages    |   My Profile
+
+    --Map 
+        Shows the routes of all publicy available runs by users world wide, showing their user names
     
-App Icon 
-    -- The App icon we feature the App name "Open World" with a nice impact font 
-        
-        
+    --My Runs 
+        showing all your runs from Starting location to finishing location, showing real names such has 
+        kampala - Ntinda. should show distances moved, pace , time taken in graphs separate and also determine averages
+    
+    --Start 
+        When this button is pressed. The application starts to monitor time taken , distance moved and pace
+    
+    --Messages
+        Here the user shall be able to search for users and message them on the platform with a max of 3 message requests
+
+    --Profile 
+        Here shows all your information publicy available including public runs , total distance , time and average pace
+        under the start option when pressed user can scehuled a run or start now 
+            --Start Now 
+                When start now is pressed, the application begins tracking the users performance 
+            --scehuled run 
+                when it is pressed they can chose what to scehuled either a RACE or RUN whereby the system remainds the user 30 mins before
+                    --RACE
+                        When Setting up a race the user can invite a min of 3 users to race with and a max of 10 users
+
+            --Teams
+                A user can create a team or join a team, 
+                    --Creating a team
+                        To create a team, the user should have an average of atleast 7km on total runs.
+                    --Joining a team
+                        To join a team, it is up to the team leader to search for a username and invite them to a team.
+
+--Taking part in a team activity
+    Before a team event, the platform warns the team leader and users to chose a safe and sutiable location
+    The team leader scheudles a run in a given location for a choosen distance whereby team members can accept to join the event or not 
+    The team leader has full abilites to stop a run even before the choosen distance has not be reached.
+    the team leader can view all their team members activity such as runs on a daily, weekly or monthly without seeing routes kept private
+    
