@@ -107,164 +107,12 @@ const colors = [
   "#ff62ac",
   "#ffc13e",
 ];
-const samples = [
-  [
-    "Kololo Loop",
-    "Maya K.",
-    0,
-    5.24,
-    1588,
-    [
-      [0, 0],
-      [25, -23],
-      [44, -19],
-      [64, -38],
-      [87, -43],
-      [103, -32],
-      [133, -37],
-      [156, -19],
-      [175, -25],
-      [193, 0],
-      [184, 35],
-      [162, 36],
-      [151, 75],
-      [127, 87],
-      [113, 106],
-      [87, 101],
-      [64, 118],
-      [44, 94],
-      [21, 87],
-      [27, 61],
-      [8, 48],
-      [-7, 20],
-      [0, 0],
-    ],
-  ],
-  [
-    "Makerere Hills",
-    "Eli M.",
-    2,
-    4.81,
-    1540,
-    [
-      [-321, -110],
-      [-300, -135],
-      [-269, -115],
-      [-245, -127],
-      [-217, -110],
-      [-213, -86],
-      [-192, -73],
-      [-180, -38],
-      [-209, -27],
-      [-219, -10],
-      [-257, -24],
-      [-256, -53],
-      [-294, -65],
-      [-321, -110],
-    ],
-  ],
-  [
-    "Naguru Rise",
-    "Leah T.",
-    1,
-    6.12,
-    1920,
-    [
-      [326, -105],
-      [359, -122],
-      [381, -112],
-      [405, -136],
-      [443, -128],
-      [460, -92],
-      [438, -56],
-      [441, -33],
-      [403, -13],
-      [376, -25],
-      [381, -49],
-      [350, -66],
-      [326, -105],
-    ],
-  ],
-  [
-    "City Run",
-    "Sam N.",
-    5,
-    3.65,
-    1190,
-    [
-      [-132, 171],
-      [-109, 151],
-      [-97, 125],
-      [-58, 129],
-      [-42, 149],
-      [-19, 153],
-      [-31, 178],
-      [-52, 181],
-      [-76, 216],
-      [-97, 202],
-      [-132, 171],
-    ],
-  ],
-  [
-    "Bugolobi Run",
-    "Ivy A.",
-    6,
-    4.36,
-    1320,
-    [
-      [359, 180],
-      [400, 153],
-      [432, 164],
-      [443, 141],
-      [467, 159],
-      [497, 152],
-      [515, 176],
-      [490, 191],
-      [475, 224],
-      [449, 232],
-      [425, 199],
-      [399, 216],
-      [359, 180],
-    ],
-  ],
-  [
-    "Northern Loop",
-    "Ben O.",
-    7,
-    3.26,
-    1050,
-    [
-      [16, -207],
-      [54, -207],
-      [67, -223],
-      [105, -234],
-      [121, -205],
-      [110, -174],
-      [82, -166],
-      [53, -179],
-      [25, -173],
-      [16, -207],
-    ],
-  ],
-].map(([title, name, photo, km, sec, offsets], i) => ({
-  title,
-  name,
-  photo,
-  km,
-  sec,
-  sample: true,
-  color: colors[i],
-  points: offsets.map((pt) => {
-    const p = map.unproject(map.project(center, 13).add(pt), 13);
-    return [p.lat, p.lng];
-  }),
-}));
 let list = [],
-  selected = samples[0];
+  selected = null;
 function home() {
   modal.close();
   map.setView(mobile() ? [0.32, 32.606] : center, 13);
-  selected = tracking ? null : samples[0];
+  selected = null;
   filter = "all";
   refresh();
 }
@@ -296,7 +144,6 @@ function refresh() {
   $("challenge").innerHTML =
     `<span class="ring" style="--progress:${Math.min(100, (km / goal) * 100)}%"><b>${icon("zap")}</b></span><span>Today’s challenge<small>${km.toFixed(1)} / ${goal} km</small></span>`;
   list = [
-    ...samples,
     ...db.runs
       .filter((r) => r.public || r.user === db.id)
       .map((r) => ({ ...r, ...runnerInfo(r) })),
@@ -306,12 +153,12 @@ function refresh() {
   list.forEach((r, i) => {
     if (
       !r.points.length ||
-      (filter === "mine" && (r.sample || r.user != db.id)) ||
+      (filter === "mine" && r.user != db.id) ||
       (filter === "public" && !r.public) ||
       (filter === "long" && r.km < 5)
     )
       return;
-    const color = r.color || colors[i % 6],
+    const color = colors[i % colors.length],
       active = r === selected || (r.id && r.id === selected?.id);
     L.polyline(r.points, { color: "#101316", weight: 8, opacity: 0.68 }).addTo(
       routes,
@@ -332,7 +179,7 @@ function refresh() {
   const r = selected;
   if (!tracking)
     card.innerHTML = r
-      ? `<div class="between"><div class="flex">${pic(r.photo ?? 3)}<div><h3>${esc(r.title)}</h3><small>${esc(r.name || me().name)} · ${r.sample ? "Sample run" : date(r.date)}</small></div></div>${closeButton("selected=null;refresh()")}</div>${stats(r.km, r.sec)}${!r.sample && r.user === db.id && db.id ? button(r.public ? "Make private" : "Share publicly", "share()", "bare accent") : ""}`
+      ? `<div class="between"><div class="flex">${pic(r.photo ?? 3)}<div><h3>${esc(r.title)}</h3><small>${esc(r.name || me().name)} · ${date(r.date)}</small></div></div>${closeButton("selected=null;refresh()")}</div>${stats(r.km, r.sec)}${r.user === db.id && db.id ? button(r.public ? "Make private" : "Share publicly", "share()", "bare accent") : ""}`
       : "";
   icons();
 }
