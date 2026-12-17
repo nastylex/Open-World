@@ -52,11 +52,13 @@ export function createApi(state, onSave) {
         photo,
       })),
       age: users.find((u) => u.id === id)?.age,
-      runs: runs.map((r) =>
-        r.public || r.user === id
-          ? r
-          : { user: r.user, km: r.km, sec: r.sec, date: r.date },
-      ),
+      runs: runs
+        .filter((r) => id || r.public)
+        .map((r) =>
+          r.public || r.user === id
+            ? r
+            : { user: r.user, km: r.km, sec: r.sec, date: r.date },
+        ),
       teams: teams.map((t) => ({
         ...t,
         invites:
@@ -165,27 +167,25 @@ export function createApi(state, onSave) {
       return { token, ...snapshot(account.id) };
     }
     if (p.action === "load") {
-      if (user) {
-        const next = new Date(now);
-        next.setUTCHours(6, 0, 0, 0);
-        if (next.getTime() + 3600000 <= now)
-          next.setUTCDate(next.getUTCDate() + 1);
-        const key = "daily-" + next.getTime();
-        if (!events.some((e) => e.id === key)) {
-          events.push({
-            id: key,
-            global: true,
-            start: next.getTime(),
-            km: 5,
-            limit: 60,
-            race: true,
-            location: "Worldwide · choose a safe route",
-            joined: [],
-            invites: [],
-            progress: {},
-          });
-          save();
-        }
+      const next = new Date(now);
+      next.setUTCHours(6, 0, 0, 0);
+      if (next.getTime() + 3600000 <= now)
+        next.setUTCDate(next.getUTCDate() + 1);
+      const key = "daily-" + next.getTime();
+      if (!events.some((e) => e.id === key)) {
+        events.push({
+          id: key,
+          global: true,
+          start: next.getTime(),
+          km: 5,
+          limit: 60,
+          race: true,
+          location: "Worldwide · choose a safe route",
+          joined: [],
+          invites: [],
+          progress: {},
+        });
+        save();
       }
       return snapshot(id);
     }
