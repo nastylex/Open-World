@@ -8,7 +8,7 @@ Use Node.js 24. Run `npm ci` then `npm start` and open http://127.0.0.1:3000. Th
 
 ## Android
 
-Use Android 8+ with a current Android System WebView. The debug APK starts with bundled guest tracking. Open My Profile and choose Sign in or register to connect to your own HTTPS deployment of this server. Guest history stays separate from that account. Use Android Back to return to guest mode. For a local debug build set ANDROID_HOME to an SDK with platform 35 and build tools 35.0.0, install JDK 17 or newer and zip, then run `bash android/build.sh`. The APK is written to build/OpenWorld.apk.
+Use Android 8+ with a current Android System WebView. The debug APK starts with bundled guest tracking. Open My Profile and choose Sign in or register to sign in directly at https://open-world-mu.vercel.app. Guest history stays separate from that account. Use Android Back to return to guest mode. For a local debug build set ANDROID_HOME to an SDK with platform 35 and build tools 35.0.0, install JDK 17 or newer and zip, then run `bash android/build.sh`. The APK is written to build/OpenWorld.apk.
 
 ## Running and events
 

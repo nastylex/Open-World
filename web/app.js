@@ -468,7 +468,7 @@ function settings() {
         db.id ? "edit()" : "login()",
       ) +
       (db.id ? button("Sign out", "logout()") : "") +
-      "<small>Open World 1.0.2 · nastylex</small>",
+      "<small>Open World 1.0.3 · nastylex</small>",
   );
 }
 function theme(light) {
@@ -480,11 +480,11 @@ function fields(name, age, photo) {
 }
 function login() {
   if (tracking) return toast("Finish your run first");
-  if (native)
-    return show(
-      "Connect to Open World",
-      `<p>Guest tracking works offline. Enter your hosted Open World HTTPS address for shared features.</p><form onsubmit="connect(event)"><input required type="url" placeholder="https://your-server.example" name="url"><button class="primary">Connect</button></form>`,
-    );
+  if (native) {
+    if (!navigator.onLine) return toast("Connect to the internet to sign in");
+    location.assign("https://open-world-mu.vercel.app/#signin");
+    return;
+  }
   if (db.emailEnabled === false) return passwordForm(false);
   show(
     "Sign in or register",
@@ -503,12 +503,6 @@ function passwordForm(register) {
         "passwordForm(" + !register + ")",
       ),
   );
-}
-function connect(e) {
-  e.preventDefault();
-  const url = new URL(e.target.url.value);
-  if (url.protocol !== "https:") return toast("HTTPS required");
-  location.href = url.origin;
 }
 let email;
 async function sendCode(e) {
@@ -773,7 +767,13 @@ function remind() {
 theme(localStorage.light === "true");
 home();
 if (!native) {
-  api("load").catch(() => toast("Offline · guest mode"));
+  api("load").then(() => {
+    if (location.hash === "#signin") {
+      history.replaceState(null, "", location.pathname + location.search);
+      if (db.id) profile();
+      else login();
+    }
+  }).catch(() => toast("Offline · guest mode"));
   setInterval(async () => {
     if (!db.id || document.hidden) return;
     try {
