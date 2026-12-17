@@ -21,3 +21,9 @@ This is a development build. Distances are client-reported. Competitive fraud pr
 ## Credits
 
 Map data © OpenStreetMap contributors under ODbL (https://www.openstreetmap.org/copyright), via OpenFreeMap and OpenMapTiles. The local vector tiles in web/tiles are distributed under ODbL. Sample avatar photos from i.pravatar.cc. Leaflet, Lucide and Manrope license texts are in licenses/.
+
+## Vercel
+
+The web build serves web/ and routes /api to api/index.js. Connect a dedicated private Vercel Blob store with BLOB_READ_WRITE_TOKEN. The function reads a single JSON snapshot from origin and uses conditional writes for concurrent changes. This design suits small test groups. Each poll reads the snapshot and each change rewrites it. Use separate storage for untrusted previews. Local development still uses SQLite.
+
+Hosted registration uses a username and password (12–128 characters). Keep your password safe as password reset is unavailable. Set SMTP_URL and MAIL_FROM to enable the separate email-code flow. No development codes are printed on Vercel.

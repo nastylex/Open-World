@@ -638,9 +638,23 @@ function login() {
       "Connect to Open World",
       `<p>Guest tracking works offline. Enter your hosted Open World HTTPS address for shared features.</p><form onsubmit="connect(event)"><input required type="url" placeholder="https://your-server.example" name="url"><button class="primary">Connect</button></form>`,
     );
+  if (db.emailEnabled === false) return passwordForm(false);
   show(
     "Sign in or register",
-    `<form onsubmit="sendCode(event)"><label>Email<input required type="email" name="email" autocomplete="email"></label><button class="primary">Send code</button></form>`,
+    `<form onsubmit="sendCode(event)"><label>Email<input required type="email" name="email" autocomplete="email"></label><button class="primary">Send code</button></form>` +
+      button("Use a password", "passwordForm(false)"),
+  );
+}
+function passwordForm(register) {
+  const action = register ? "register" : "password";
+  const title = register ? "Create account" : "Sign in";
+  show(
+    title,
+    `<form onsubmit="verify(event,'${action}')">${register ? fields("", "", 0) : '<label>Username<input required name="name" autocomplete="username"></label>'}<label>Password<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="${register ? "new-password" : "current-password"}" placeholder="At least 12 characters"></label><button class="primary">${title}</button></form>` +
+      button(
+        register ? "Already registered? Sign in" : "Create account",
+        "passwordForm(" + !register + ")",
+      ),
   );
 }
 function connect(e) {
