@@ -1,14 +1,24 @@
 # Open World
 
-A map-first running app for Android and web. Guest runs stay in device storage. Signed-in runs are private by default. Publishing shares the full route, including both endpoints. Profiles show totals, pace and streaks, and signed-in users can see activity statistics and timestamps.
+**[Download Open World for Android (APK · v1.0.3)](https://github.com/nastylex/Open-World/raw/6b80acf64fd19d6efa91035937a8e4b8f8156022/downloads/OpenWorld.apk)** · **[Open the web app](https://open-world-mu.vercel.app/)**
+
+Track your route, distance and pace with GPS. Run solo, join a team or compete in the daily 5 km race.
+
+## Get started on Android
+
+1. On a phone running Android 8 or later, download the APK above. Open `OpenWorld.apk` from **Downloads** and tap **Install** or **Update**.
+2. Open **My Profile → Sign in or register** to create an account, or run offline as a guest. Guest runs stay on your device and separate from your account.
+3. Tap **Start → Start now** and allow precise location. Keep the app open during your run, then tap **Finish → Save run**.
+
+Signed-in runs are private by default. Publishing shares the full route, including both endpoints. Profiles show totals, pace and streaks, and signed-in users can see activity statistics and timestamps.
 
 ## Run locally
 
 Use Node.js 24. Run `npm ci` then `npm start` and open http://127.0.0.1:3000. The server uses SQLite in world.sqlite. For local registration read the one-time code in the terminal. Configure SMTP_URL and MAIL_FROM to send codes by email. HOST, PORT and DB override the local bind address, port and database file. Use HTTPS for GPS outside localhost. Use one server process per database. Run `npm run build` to regenerate web/map.js after changing map.js.
 
-## Android
+## Build the Android app
 
-Use Android 8+ with a current Android System WebView. The debug APK starts with bundled guest tracking. Open My Profile and choose Sign in or register to sign in directly at https://open-world-mu.vercel.app. Guest history stays separate from that account. Use Android Back to return to guest mode. For a local debug build set ANDROID_HOME to an SDK with platform 35 and build tools 35.0.0, install JDK 17 or newer and zip, then run `bash android/build.sh`. The APK is written to build/OpenWorld.apk.
+For a local debug build set ANDROID_HOME to an SDK with platform 35 and build tools 35.0.0, install JDK 17 or newer and zip, then run `bash android/build.sh`. The APK is written to build/OpenWorld.apk.
 
 ## Running and events
 
