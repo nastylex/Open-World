@@ -20,7 +20,7 @@ This is a development build. Distances are client-reported. Competitive fraud pr
 
 ## Credits
 
-Map data © OpenStreetMap contributors under ODbL (https://www.openstreetmap.org/copyright), via OpenFreeMap and OpenMapTiles. The local vector tiles in web/tiles are distributed under ODbL. Avatar photos from i.pravatar.cc. Leaflet, Lucide and Manrope license texts are in licenses/.
+Map data © OpenStreetMap contributors under ODbL (https://www.openstreetmap.org/copyright), via OpenFreeMap and OpenMapTiles. The local vector tiles in web/tiles are distributed under ODbL. Runner avatars illustrated with OpenAI ImageGen. Leaflet, Lucide and Manrope license texts are in licenses/.
 
 ## Vercel
 

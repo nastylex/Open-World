@@ -10,7 +10,7 @@ const esc = (v) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-const pic = (i) => `<img alt="" src="images/${i}.jpg">`;
+const pic = (i) => `<img alt="" src="images/${i}.jpg?v=2">`;
 const button = (label, action, style = "secondary") =>
   `<button class="${style}" onclick="${action}">${label}</button>`;
 const closeButton = (action) => button(icon("x"), action, "close");
@@ -468,7 +468,7 @@ function settings() {
         db.id ? "edit()" : "login()",
       ) +
       (db.id ? button("Sign out", "logout()") : "") +
-      "<small>Open World 1.0 · nastylex</small>",
+      "<small>Open World 1.0.2 · nastylex</small>",
   );
 }
 function theme(light) {
